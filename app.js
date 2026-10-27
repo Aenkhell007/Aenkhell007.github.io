@@ -34,8 +34,12 @@ function renderProjects() {
   projectStatus.textContent = selected.length ? `${number.format(selected.length)} repositorios públicos · ordenados por actualización.` : 'No hay repositorios públicos para este filtro.';
   selected.forEach((repo, index) => {
     const row = element('article', 'project-row');
-    row.append(element('span', 'project-index', String(index + 1).padStart(2, '0')));
-    const content = element('div');
+    const cover = element('div', 'project-cover');
+    cover.setAttribute('aria-hidden', 'true');
+    cover.append(element('span', 'cover-symbol', repo.fork ? '{ · }' : '</>'));
+    cover.append(element('span', 'cover-caption', `REPOSITORIO / ${String(index + 1).padStart(2, '0')}`));
+    row.append(cover);
+    const content = element('div', 'project-content');
     const heading = element('h3');
     heading.style.margin = '0';
     const title = element('a', 'project-title', repo.name.replaceAll('_', ' '));
